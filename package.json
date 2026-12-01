@@ -1,0 +1,1 @@
+{"description":"TIDEFALL — a top-down 2D island survival game. Pure Canvas 2D, zero dependencies.","license":"MIT","name":"tidefall","private":true,"scripts":{"build":"node main.ts","shots":"node shots.mjs","start":"node serve.ts"},"type":"module","version":"1.0.0"}
