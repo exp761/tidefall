@@ -782,29 +782,6 @@ function setupShot(pose) {
   G.time = 12; // settle animation phase so poses are stable
 }
 
-// ---------- debug / screenshot API ----------
-window.__tidefall = {
-  state() {
-    return {
-      screen: G.screen, day: G.day, timeOfDay: +G.t.toFixed(3),
-      phase: isNight() ? 'night' : 'day',
-      health: Math.round(G.health), hunger: Math.round(G.hunger),
-      inventory: { ...G.inv }, wolves: G.wolves.length,
-      storm: G.storm.active, score: score(),
-      trees: G.trees.length, rocks: G.rocks.length, bushes: G.bushes.length,
-      player: { x: Math.round(G.player.x), y: Math.round(G.player.y) },
-      nearest: (() => {
-        const r = nearestResource(G.player.x, G.player.y, 1e9);
-        return r ? { kind: r.kind, x: Math.round(r.x), y: Math.round(r.y),
-          d: Math.round(dist(G.player.x, G.player.y, r.x, r.y)) } : null;
-      })(),
-    };
-  },
-  // Test/debug hook (used by the headless playtest): move the player.
-  warp(x, y) { G.player.x = x; G.player.y = y; G.player.moveTarget = null; },
-};
-window.__shotReady = false;
-
 // ---------- rendering ----------
 function rr(x, y, w, h, r) {
   ctx.beginPath();
@@ -1256,7 +1233,6 @@ function frame(now) {
   if (G.screen !== 'title') drawHUD();
   if (SHOT && !shotFired) {
     shotFired = true;
-    window.__shotReady = true;
   }
 }
 
